@@ -1,0 +1,17 @@
+name: mirror
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  mirror:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 mirror.py
+      - run: |
+          touch .nojekyll
+          git config user.name "buttersloop-lab"
+          git config user.email "butters.loop@gmail.com"
+          git add -A
+          git commit -m "Mirror looper5-media from Netlify"
+          git push
